@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "engine": "projects/weijing/js/eco.js @ 1ba4d39",
+  "referenceDate": "2026-12-21",
+  "primitives": {
+    "DT": 0.016666666666666666,
+    "GAME_DAY_SECONDS": 600,
+    "THREAT_TIME": 1.4,
+    "SUBMIT_TIME": 2.2,
+    "THREAT_COOLDOWN": 4,
+    "SUBMIT_AVOID_TIME": 7,
+    "pounceTime": 0.55,
+    "pounceChance": 0.66,
+    "speeds": {
+      "rabbit": {
+        "speed": 2.05,
+        "sprint": 4.25,
+        "sense": 7.5,
+        "fleeRadius": 6.2,
+        "alarmRadius": 7
+      },
+      "fox": {
+        "speed": 2.35,
+        "stalkSpeed": 1.45,
+        "sprint": 4.9,
+        "sense": 11
+      },
+      "wolf": {
+        "speed": 2.75,
+        "sprint": 5.1,
+        "sense": 12.5
+      }
+    },
+    "mature": {
+      "rabbit": 480,
+      "fox": 600,
+      "wolf": 720
+    },
+    "prng7": [
+      0.011704753153026104,
+      0.06195825757458806,
+      0.97690763277933,
+      0.6990287057124078,
+      0.5214452685322613,
+      0.4055216880515218,
+      0.4662326325196773,
+      0.23992518591694534
+    ],
+    "discoveryIds": [
+      "alarm",
+      "mother",
+      "fox-stalk",
+      "fox-pounce",
+      "wolf-pack",
+      "contest",
+      "play",
+      "rank"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "fengqi-seed7-20s",
+      "description": "默认风栖原野 seed 7; 1200 steps; 60Hz",
+      "result": {
+        "seed": 7,
+        "tick": 1200,
+        "time": 20.000000000000146,
+        "counts": {
+          "lepus_capensis": 4,
+          "vulpes_vulpes": 1,
+          "canis_lupus": 2
+        },
+        "intents": {
+          "rest": 4,
+          "wander": 3
+        },
+        "eventTypes": {
+          "alarm": 3,
+          "catch": 2,
+          "death": 3,
+          "eat": 1,
+          "feed": 2,
+          "follow": 1,
+          "guard": 1,
+          "miss": 1,
+          "pack": 1,
+          "pounce": 2,
+          "rest": 1,
+          "stalk": 2,
+          "steal": 1,
+          "threat": 1,
+          "warded": 1
+        },
+        "discoveries": [
+          "alarm",
+          "contest",
+          "fox-pounce",
+          "fox-stalk",
+          "mother",
+          "wolf-pack"
+        ],
+        "stats": {
+          "alarmHerd": 10,
+          "alarms": 6,
+          "dayRests": 5,
+          "motherThreats": 2,
+          "packHunts": 3,
+          "predations": 4,
+          "seedsLanded": 11,
+          "seedsReleased": 31,
+          "steals": 1,
+          "stolenMeat": 18
+        },
+        "marks": [
+          {
+            "t": 1,
+            "counts": {
+              "lepus_capensis": 8,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 2,
+            "counts": {
+              "lepus_capensis": 8,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 3,
+            "counts": {
+              "lepus_capensis": 8,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 4,
+            "counts": {
+              "lepus_capensis": 6,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 5,
+            "counts": {
+              "lepus_capensis": 6,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 6,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 7,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 8,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 9,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 10,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 11,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 12,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 13,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 14,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 15,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 16,
+            "counts": {
+              "lepus_capensis": 5,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 17,
+            "counts": {
+              "lepus_capensis": 4,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 18,
+            "counts": {
+              "lepus_capensis": 4,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 19,
+            "counts": {
+              "lepus_capensis": 4,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          },
+          {
+            "t": 20,
+            "counts": {
+              "lepus_capensis": 4,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 2
+            }
+          }
+        ],
+        "snapshotHash": "d25320ebccf80fcc"
+      }
+    },
+    {
+      "id": "flat-duel-seed42-15s",
+      "description": "平地 3 兔 + 狐 + 狼; seed 42; 900 steps; 60Hz",
+      "result": {
+        "seed": 42,
+        "tick": 900,
+        "time": 15.000000000000325,
+        "counts": {
+          "lepus_capensis": 3,
+          "vulpes_vulpes": 1,
+          "canis_lupus": 1
+        },
+        "intents": {
+          "wander": 5
+        },
+        "eventTypes": {
+          "alarm": 1,
+          "fight-end": 1,
+          "fox-avoid": 1,
+          "hit": 1,
+          "lunge": 1,
+          "standoff": 1,
+          "threat": 1,
+          "wolf-core": 2
+        },
+        "discoveries": [
+          "alarm"
+        ],
+        "stats": {
+          "alarmHerd": 3,
+          "alarms": 2,
+          "fights": 1,
+          "foxAvoids": 1,
+          "foxWolfHolds": 1,
+          "hits": 1,
+          "lunges": 1,
+          "seedsLanded": 4,
+          "seedsReleased": 17,
+          "submits": 1,
+          "threats": 1,
+          "wolfCoreAlerts": 4,
+          "wolfTerritory": 1,
+          "wounds": 1
+        },
+        "marks": [
+          {
+            "t": 3,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 1
+            }
+          },
+          {
+            "t": 6,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 1
+            }
+          },
+          {
+            "t": 9,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 1
+            }
+          },
+          {
+            "t": 12,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 1
+            }
+          },
+          {
+            "t": 15,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 1
+            }
+          }
+        ],
+        "snapshotHash": "784ead69b76a512c"
+      }
+    },
+    {
+      "id": "rabbit-daily-seed101-24s",
+      "description": "平地 + 4×4 密林遮蔽；3 只成年母兔；seed 101；1440 steps；无捕食者",
+      "result": {
+        "seed": 101,
+        "tick": 1440,
+        "time": 23.99999999999992,
+        "counts": {
+          "lepus_capensis": 3,
+          "vulpes_vulpes": 0,
+          "canis_lupus": 0
+        },
+        "intents": {
+          "rest": 2,
+          "wander": 1
+        },
+        "eventTypes": {
+          "eat": 2,
+          "rest": 1
+        },
+        "discoveries": [],
+        "stats": {
+          "dayRests": 2,
+          "seedsLanded": 6,
+          "seedsReleased": 32
+        },
+        "marks": [
+          {
+            "t": 3,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 6,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 9,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 12,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 15,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 18,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 21,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 24,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 0,
+              "canis_lupus": 0
+            }
+          }
+        ],
+        "snapshotHash": "c10be7308c38fc72"
+      }
+    },
+    {
+      "id": "fox-hunt-seed233-30s",
+      "description": "平地 3 兔 + 1 狐（35.5,18.5）；seed 233；1800 steps",
+      "result": {
+        "seed": 233,
+        "tick": 1800,
+        "time": 29.999999999999577,
+        "counts": {
+          "lepus_capensis": 2,
+          "vulpes_vulpes": 1,
+          "canis_lupus": 0
+        },
+        "intents": {
+          "wander": 3
+        },
+        "eventTypes": {
+          "alarm": 3,
+          "catch": 1,
+          "death": 1,
+          "eat": 1,
+          "feed": 1,
+          "miss": 2,
+          "pounce": 3,
+          "stalk": 3
+        },
+        "discoveries": [
+          "alarm",
+          "fox-pounce",
+          "fox-stalk"
+        ],
+        "stats": {
+          "alarmHerd": 4,
+          "alarms": 4,
+          "predations": 1,
+          "seedsLanded": 6,
+          "seedsReleased": 41
+        },
+        "marks": [
+          {
+            "t": 3,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 6,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 9,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 12,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 15,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 18,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 21,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 24,
+            "counts": {
+              "lepus_capensis": 3,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 27,
+            "counts": {
+              "lepus_capensis": 2,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          },
+          {
+            "t": 30,
+            "counts": {
+              "lepus_capensis": 2,
+              "vulpes_vulpes": 1,
+              "canis_lupus": 0
+            }
+          }
+        ],
+        "snapshotHash": "8ea703f93f1498eb"
+      }
+    }
+  ]
+}

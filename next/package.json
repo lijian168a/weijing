@@ -1,0 +1,36 @@
+{
+    "name": "weijing-next",
+    "version": "1.0.0",
+    "description": "微境 next 运行时（PixiJS + Miniplex + utility AI + Mistreevous）",
+    "main": "index.js",
+    "scripts": {
+        "preview": "vite preview --host 127.0.0.1 --port 5187",
+        "build": "tsc --noEmit && vite build",
+        "dev": "vite --host 127.0.0.1 --port 5187",
+        "e2e": "node tests/e2e.mjs",
+        "test": "vitest run"
+    },
+    "keywords": [],
+    "author": "Microcosm contributors",
+    "license": "MIT",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.30.1",
+            "onFail": "download"
+        }
+    },
+    "packageManager": "pnpm@12.30.1",
+    "type": "module",
+    "dependencies": {
+        "miniplex": "2.0.0",
+        "mistreevous": "4.3.1",
+        "pixi.js": "8.24.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "typescript": "7.1.2",
+        "vite": "8.4.4",
+        "vitest": "5.1.2"
+    }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f5d46%27/%3E%3Cpath d=%27M16 5c5 0 9 4 9 10 0 6-4 12-9 12s-9-6-9-12c0-6 4-10 9-10z%27 fill=%27%23efe0b8%27/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#2f5d46" />
+  <title>微境 · 呼伦贝尔原野</title>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <div id="entryScreen" class="entry-screen" hidden>
+  <div class="entry-card">
+    <div class="eyebrow">MICROCOSM · NEXT RUNTIME</div>
+    <h2>微境</h2>
+    <p>呼伦贝尔原野 · PixiJS 8 / 60Hz / Utility AI / 确定性快照</p>
+    <div class="entry-actions">
+      <button id="btnEntryStart" class="ctl primary" type="button">开始新观察</button>
+      <button id="btnEntryContinue" class="ctl" type="button">继续上次</button>
+    </div>
+    <div id="entrySlots" class="entry-slots"></div>
+    <p id="entryNote" class="small-note"></p>
+  </div>
+</div>
+<div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">MICROCOSM · NEXT ARCHITECTURE LAB</div>
+      <h1>微境 <span>呼伦贝尔原野</span></h1>
+      </div>
+      <div class="stackline">
+        <span class="stack-chip">PixiJS 8.24</span>
+        <span class="stack-chip">Miniplex 2</span>
+        <span class="stack-chip">Utility AI</span>
+        <span class="stack-chip">Mistreevous BT</span>
+        <span class="stack-chip">A*</span>
+        <span class="stack-chip">Vite + TS</span>
+      </div>
+      <div class="top-controls">
+        <select id="scenarioSelect" class="ctl" title="场景（切换会重新加载页面；自动档按场景分开）">
+          <option value="hulunbuir">呼伦贝尔原野</option><option value="demo">60×36 试验场</option><option value="lynx">猞猁主场</option>
+        </select>
+        <button id="btnPause" class="ctl primary" type="button">暂停</button>
+        <button id="btnSpeed" class="ctl" type="button" title="0.5× / 1× / 2×">1×</button>
+        <button id="btnSave" class="ctl" type="button" title="保存当前场景到本机（按场景一个槽）">存档</button>
+        <button id="btnLoad" class="ctl" type="button" title="读取本机存档">读档</button>
+        <button id="btnAuto" class="ctl" type="button" title="自动存档：每 15 秒 / 离开页面前写入独立自动槽；点此续玩">续玩</button>
+        <button id="btnClear" class="ctl" type="button" title="清空当前手动存档槽（自动档与其它槽不受影响）">清空槽</button>
+        <select id="saveSlot" class="ctl" title="本机存档槽（共 3 个）">
+          <option value="1">槽 1</option><option value="2">槽 2</option><option value="3">槽 3</option>
+        </select>
+        <button id="btnExport" class="ctl" type="button" title="把当前状态导出为 JSON 文件">导出</button>
+        <button id="btnImport" class="ctl" type="button" title="从 next 的 JSON 存档文件恢复">导入</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+        <button id="btnLegacy" class="ctl" type="button" title="从旧版 weijing.eco.saves.v1 读取状态（只读；需默认呼伦贝尔场景）">导入旧档</button>
+        <button id="btnLegacyFile" class="ctl" type="button" title="从导出的旧版存档 JSON 文件只读导入（320×200 呼伦贝尔）">旧档文件</button>
+        <input id="legacyFile" type="file" accept="application/json,.json" hidden />
+        <div class="tool-menu" id="spawnMenu">
+          <button id="btnSpawn" class="ctl" type="button" aria-haspopup="menu" aria-expanded="false" title="在镜头中心附近放生一只（选择物种）">放生 ▾</button>
+          <div id="spawnPanel" class="tool-panel spawn-panel" role="menu" hidden>
+            <button class="tool-item" type="button" role="menuitem" data-spawn="rabbit" title="放生草兔"><b>草兔</b><small>Lepus capensis</small></button>
+            <button class="tool-item" type="button" role="menuitem" data-spawn="fox" title="放生赤狐"><b>赤狐</b><small>Vulpes vulpes</small></button>
+            <button class="tool-item" type="button" role="menuitem" data-spawn="wolf" title="放生灰狼"><b>灰狼</b><small>Canis lupus</small></button>
+            <button class="tool-item" type="button" role="menuitem" data-spawn="lynx" title="放生猞猁"><b>猞猁</b><small>Lynx lynx</small></button>
+          </div>
+        </div>
+        <button id="btnStory" class="ctl" type="button" title="今日故事：最近的观察与事件">故事</button>
+        <button id="btnDiscover" class="ctl" type="button" title="发现图鉴（可观察行为）">发现</button>
+        <button id="btnHelp" class="ctl" type="button" title="操作与机制说明">帮助</button>
+        <button id="btnSettings" class="ctl" type="button" title="设置（自动存档开关等）">设置</button>
+        <button id="btnInstall" class="ctl" type="button" title="安装为应用（浏览器支持 beforeinstallprompt 时出现）" hidden>安装</button>
+        <button id="btnUpdate" class="ctl" type="button" title="新版本已下载，点击刷新" hidden>更新可用</button>
+        <div class="tool-menu" id="toolMenu">
+          <button id="btnTools" class="ctl" type="button" aria-haspopup="menu" aria-expanded="false" title="环境与地形工具：雨 / 火 / 铺沙 / 种树 / 橡皮 / 撤销">工具 ▾</button>
+          <div id="toolPanel" class="tool-panel" role="menu" hidden>
+            <button id="btnRain" class="tool-item" type="button" title="开始/停止下雨（旧 startRain 24s；草回绿 3.4/s）"><b>雨</b><small>起雨 / 停雨 · 24s</small></button>
+            <button id="btnFire" class="tool-item" type="button" title="在相机中心最近草地放火（烧成灰烬 + 5.5s 火；无雨蔓延/烧动物）"><b>火</b><small>相机中心点草 · 5.5s</small></button>
+            <button id="btnSand" class="tool-item" type="button" title="在相机中心铺一小片沙地（旧 铺沙 mini 工具；草兔会来沙浴）"><b>铺沙</b><small>3×3 沙地 · 草兔沙浴</small></button>
+            <button id="btnForest" class="tool-item" type="button" title="种树：在相机中心种 3×3 树丛（tile=forest，成为遮阴/躲雨 cover）"><b>种树</b><small>3×3 树丛 · cover</small></button>
+            <button id="btnErase" class="tool-item" type="button" title="橡皮：恢复相机中心 3×3 的原地形（清除铺沙/焦土/火）"><b>橡皮</b><small>恢复 3×3 原地形</small></button>
+            <button id="btnUndo" class="tool-item" type="button" title="撤销上一次地形操作（铺沙/橡皮/火，最多 20 步，仅本次会话）"><b>撤销</b><small>上一次地形操作</small></button>
+          </div>
+        </div>
+        <button id="btnReset" class="ctl" type="button" title="同 seed 重开">重开</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage-col">
+        <div class="stage-frame">
+          <div id="stage"></div>
+          <div class="stage-hud">
+<span id="hudView" class="hud-pill live">生态模拟</span>
+<span id="hudSeason" class="hud-pill" title="季节 · 3 游戏日/季 · 春夏秋冬轮回（视觉先行）">春 · 第 1 日</span>
+<span id="hudSeed" class="hud-pill">seed 20261221</span>
+<span id="hudFps" class="hud-pill">– fps</span>
+<span id="hudZoom" class="hud-pill" title="滚轮缩放 · 拖动画布平移">180%</span>
+<span id="hudDiscover" class="hud-pill" title="发现图鉴">发现 0/8</span>
+<span id="hudNet" class="hud-pill" title="网络状态">在线</span>
+<span id="hudRain" class="hud-pill" title="正在下雨（草回绿加快）" hidden>雨</span>
+<span id="hudSave" class="hud-pill" title="本机存档状态">未存档</span>
+</div>
+          <div class="stage-tip">点击动物查看 · 空格暂停 · F 跟随 · G 聚焦 · 滚轮缩放 / 拖动画布 · 右侧「动作测试台」</div>
+        </div>
+        <div class="lab-strip">
+          <div class="metric"><span>sim tick</span><b id="metricTick">0</b></div>
+          <div class="metric"><span>sim time</span><b id="metricTime">0.0s</b></div>
+          <div class="metric"><span>snapshot hash</span><b id="metricHash">—</b></div>
+          <div class="metric"><span>entities</span><b id="metricEntities">0</b></div>
+          <div class="metric wide"><span>固定步进 1/60s · 渲染 60fps · 渲染与模拟解耦</span><b>可复现</b></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="tabs" role="tablist">
+          <button id="tabEco" class="tab active" data-view="eco" type="button">生态模拟</button>
+          <button id="tabBench" class="tab" data-view="bench" type="button">动作测试台 <span class="count">18</span></button>
+        </div>
+
+        <section id="ecoPanel" class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow small">LIVING MEADOW</div>
+              <h2>此刻的微境</h2>
+            </div>
+            <div id="ecoClock" class="clock">T+0.0s</div>
+          </div>
+          <div id="speciesCounts" class="counts"></div>
+          <div class="section-label">生灵 <span>点击选择</span></div>
+          <div id="entityList" class="entity-list"></div>
+          <div id="selectedCard" class="selected-card"></div>
+          <div class="section-label">观察记录 <span>最近 5 条</span> <button id="btnNotesToggle" class="mini-link" type="button" title="展开/收起观察记录（记住偏好）">收起</button></div>
+          <div id="eventLog" class="event-log"></div>
+        </section>
+
+        <section id="benchPanel" class="panel" hidden>
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow small">ACTION TEST BENCH</div>
+              <h2 id="benchTitle">猞猁 成年 18 ｜ 幼崽 16</h2>
+            </div>
+            <span class="small-note">nurse 未接</span>
+          </div>
+          <div id="benchSpecies" class="bench-stage" role="group" aria-label="物种切换（猞猁 / 灰狼）">
+            <button type="button" class="bench-stage-btn active" data-bench-species="lynx" aria-pressed="true"><b>猞猁</b><small>lynx/adult · cub</small></button>
+            <button type="button" class="bench-stage-btn" data-bench-species="wolf" aria-pressed="false"><b>灰狼</b><small>wolf/adult · cub</small></button>
+          </div>
+          <div id="benchStage" class="bench-stage" role="group" aria-label="图集切换（成年 / 幼崽）">
+            <button type="button" class="bench-stage-btn active" data-bench-stage="adult" aria-pressed="true"><b>成年</b><small>adult.png · 18 行</small></button>
+            <button type="button" class="bench-stage-btn" data-bench-stage="cub" aria-pressed="false"><b>幼崽</b><small>cub.png · 独立幼崽图集 16 行</small></button>
+          </div>
+          <p class="lede">与 v0.48 预览相同的数据契约：walk / run / stalk 按距离；pounce / fight_lunge 一次性；其余按 fps 循环。测试台与生态模拟共用同一套 <code>frameFor()</code>。切到「幼崽」用独立幼崽图集（猞猁 cub.png 16 行；灰狼 cub.png 17 行含 howl_practice）。灰狼成年 19 行 = 旧 18 行契约 + 专属 <code>howl</code> 嚎叫。</p>
+          <div id="benchGrid" class="bench-grid"></div>
+          <div id="benchInfo" class="bench-info"></div>
+          <div class="footnote">测试台切到 lynx 的动作；其他动物暂停在当前位置。切回「生态模拟」继续跑世界。0.5× / 1× / 2× 与暂停仍然生效。成长值 = 年龄 ÷ 成年年龄 × 100（草兔 125s / 赤狐 250s / 灰狼 600s / 猞猁 600s；幼崽 &lt;25 / 青年 25–50 / 亚成年 50–100 / 成年 100）；猞猁 / 灰狼幼崽（成长值 &lt;25，即 &lt;150s）自动用各自 cub.png（不再用成年图按年龄缩放）；灰狼成年专属动作在幼崽图集按 fallback 映射（howl→howl_practice 等）。季节：1 游戏日 = 24 现实分钟（1×），3 游戏日/季，春夏秋冬轮回，视觉先行不落盘。</div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>微境 v0.49 · next 运行时 · 开源代码版（美术资源未包含）</span>
+      <span>研究：PixiJS · Miniplex · IAUS · Behavior Trees · A* · Mulberry32</span>
+    </footer>
+  </div>
+  <div id="infoModal" class="info-modal" hidden>
+    <div class="info-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="info-head"><h2 id="infoTitle">今日故事</h2><button id="infoClose" class="ctl" type="button">关闭</button></div>
+      <div id="infoBody" class="info-body"></div>
+    </div>
+  </div>
+</body>
+</html>

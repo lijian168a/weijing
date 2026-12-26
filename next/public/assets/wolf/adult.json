@@ -1,0 +1,491 @@
+{
+  "version": 2,
+  "species": "canis_lupus",
+  "stage": "adult",
+  "previewOnly": true,
+  "sheet": "adult.png",
+  "cellW": 160,
+  "cellH": 96,
+  "cols": 16,
+  "rows": 19,
+  "sourceCellW": 160,
+  "sourceCellH": 96,
+  "padX": 0,
+  "padY": 0,
+  "renderScale": 0.5,
+  "displayCellW": 80.0,
+  "displayCellH": 48.0,
+  "ax": 80,
+  "ay": 94,
+  "footY": 94,
+  "actionOrder": [
+    "idle",
+    "walk",
+    "run",
+    "eat",
+    "alert",
+    "stalk",
+    "pounce",
+    "guard",
+    "threat",
+    "submit",
+    "fight_lunge",
+    "fight_hurt",
+    "drink",
+    "rest",
+    "play",
+    "fear",
+    "fight_clash",
+    "nurse",
+    "howl"
+  ],
+  "modes": {
+    "idle": 16,
+    "walk": 16,
+    "run": 16,
+    "eat": 16,
+    "alert": 16,
+    "stalk": 16,
+    "pounce": 16,
+    "guard": 16,
+    "threat": 16,
+    "submit": 16,
+    "fight_lunge": 16,
+    "fight_hurt": 16,
+    "drink": 16,
+    "rest": 16,
+    "play": 16,
+    "fear": 16,
+    "fight_clash": 16,
+    "nurse": 16,
+    "howl": 16
+  },
+  "rowOf": {
+    "idle": 0,
+    "walk": 1,
+    "run": 2,
+    "eat": 3,
+    "alert": 4,
+    "stalk": 5,
+    "pounce": 6,
+    "guard": 7,
+    "threat": 8,
+    "submit": 9,
+    "fight_lunge": 10,
+    "fight_hurt": 11,
+    "drink": 12,
+    "rest": 13,
+    "play": 14,
+    "fear": 15,
+    "fight_clash": 16,
+    "nurse": 17,
+    "howl": 18
+  },
+  "missingModes": [
+    "doze"
+  ],
+  "versions": {
+    "idle": "v1",
+    "walk": "v1",
+    "run": "v1",
+    "eat": "v1",
+    "alert": "v1",
+    "stalk": "v1",
+    "pounce": "v1",
+    "guard": "v1",
+    "threat": "v1",
+    "submit": "v1",
+    "fight_lunge": "v1",
+    "fight_hurt": "v1",
+    "drink": "v1",
+    "rest": "v1",
+    "play": "v1",
+    "fear": "v1",
+    "fight_clash": "v1",
+    "nurse": "v1",
+    "howl": "v1"
+  },
+  "distanceModes": [
+    "walk",
+    "run",
+    "stalk"
+  ],
+  "oneShotModes": [
+    "pounce",
+    "fight_lunge"
+  ],
+  "fixedFps": {
+    "idle": 5.0,
+    "eat": 9.5,
+    "alert": 7.5,
+    "guard": 6.7,
+    "threat": 8.0,
+    "submit": 5.6,
+    "fight_hurt": 9.0,
+    "drink": 7.0,
+    "rest": 3.2,
+    "play": 8.0,
+    "fear": 9.0,
+    "fight_clash": 14.0,
+    "nurse": 3.5,
+    "howl": 4.5
+  },
+  "content": {
+    "idle": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "walk": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "run": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "eat": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "alert": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "stalk": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "pounce": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "guard": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "threat": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "submit": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_lunge": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_hurt": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "drink": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "rest": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "play": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fear": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_clash": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "nurse": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "howl": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    }
+  },
+  "timing": {
+    "idle": {
+      "kind": "loop",
+      "fps": 5.0,
+      "cycleSecondsFor16": 3.2,
+      "frameRule": "floor(t * 5.0) % 16"
+    },
+    "walk": {
+      "tilesPerCycle": 2.0,
+      "speedTilesPerSec": 2.46,
+      "fpsAtFull": 19.7,
+      "cycleSecondsAtFull": 0.813,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 2.0 * 16) % 16"
+    },
+    "run": {
+      "tilesPerCycle": 3.0,
+      "speedTilesPerSec": 4.57,
+      "fpsAtFull": 24.4,
+      "cycleSecondsAtFull": 0.656,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 3.0 * 16) % 16"
+    },
+    "eat": {
+      "kind": "loop",
+      "fps": 9.5,
+      "cycleSecondsFor16": 1.684,
+      "frameRule": "floor(t * 9.5) % 16"
+    },
+    "alert": {
+      "kind": "loop",
+      "fps": 7.5,
+      "cycleSecondsFor16": 2.133,
+      "frameRule": "floor(t * 7.5) % 16"
+    },
+    "stalk": {
+      "tilesPerCycle": 2.0,
+      "speedTilesPerSec": 0.625,
+      "fpsAtFull": 5.0,
+      "cycleSecondsAtFull": 3.2,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 2.0 * 16) % 16"
+    },
+    "pounce": {
+      "kind": "oneShot",
+      "seconds": 0.55,
+      "frameRule": "clamp(floor(progress * 16), 0, 15)"
+    },
+    "guard": {
+      "kind": "loop",
+      "fps": 6.7,
+      "cycleSecondsFor16": 2.388,
+      "frameRule": "floor(t * 6.7) % 16"
+    },
+    "threat": {
+      "kind": "loop",
+      "fps": 8.0,
+      "cycleSecondsFor16": 2.0,
+      "frameRule": "floor(t * 8.0) % 16"
+    },
+    "submit": {
+      "kind": "loop",
+      "fps": 5.6,
+      "cycleSecondsFor16": 2.857,
+      "frameRule": "floor(t * 5.6) % 16"
+    },
+    "fight_lunge": {
+      "kind": "oneShot",
+      "seconds": 0.46,
+      "frameRule": "clamp(floor(progress * 16), 0, 15)"
+    },
+    "fight_hurt": {
+      "kind": "loop",
+      "fps": 9.0,
+      "cycleSecondsFor16": 1.778,
+      "frameRule": "floor(t * 9.0) % 16"
+    },
+    "drink": {
+      "kind": "loop",
+      "fps": 7.0,
+      "cycleSecondsFor16": 2.286,
+      "frameRule": "floor(t * 7.0) % 16"
+    },
+    "rest": {
+      "kind": "loop",
+      "fps": 3.2,
+      "cycleSecondsFor16": 5.0,
+      "frameRule": "floor(t * 3.2) % 16"
+    },
+    "play": {
+      "kind": "loop",
+      "fps": 8.0,
+      "cycleSecondsFor16": 2.0,
+      "frameRule": "floor(t * 8.0) % 16"
+    },
+    "fear": {
+      "kind": "loop",
+      "fps": 9.0,
+      "cycleSecondsFor16": 1.778,
+      "frameRule": "floor(t * 9.0) % 16"
+    },
+    "fight_clash": {
+      "kind": "loop",
+      "fps": 14.0,
+      "cycleSecondsFor16": 1.143,
+      "frameRule": "floor(t * 14.0) % 16"
+    },
+    "nurse": {
+      "kind": "loop",
+      "fps": 3.5,
+      "cycleSecondsFor16": 4.571,
+      "frameRule": "floor(t * 3.5) % 16"
+    },
+    "howl": {
+      "kind": "loop",
+      "fps": 4.5,
+      "cycleSecondsFor16": 3.556,
+      "frameRule": "floor(t * 4.5) % 16"
+    }
+  },
+  "entityBBoxByMode": {
+    "idle": [
+      22,
+      10,
+      126,
+      95
+    ],
+    "walk": [
+      22,
+      8,
+      126,
+      95
+    ],
+    "run": [
+      22,
+      6,
+      135,
+      93
+    ],
+    "eat": [
+      18,
+      28,
+      122,
+      96
+    ],
+    "alert": [
+      20,
+      6,
+      135,
+      95
+    ],
+    "stalk": [
+      18,
+      25,
+      125,
+      96
+    ],
+    "pounce": [
+      6,
+      0,
+      135,
+      96
+    ],
+    "guard": [
+      18,
+      19,
+      133,
+      96
+    ],
+    "threat": [
+      18,
+      22,
+      136,
+      96
+    ],
+    "submit": [
+      25,
+      31,
+      126,
+      96
+    ],
+    "fight_lunge": [
+      3,
+      0,
+      138,
+      96
+    ],
+    "fight_hurt": [
+      32,
+      16,
+      127,
+      96
+    ],
+    "drink": [
+      17,
+      33,
+      122,
+      96
+    ],
+    "rest": [
+      21,
+      26,
+      113,
+      96
+    ],
+    "play": [
+      22,
+      24,
+      136,
+      96
+    ],
+    "fear": [
+      24,
+      32,
+      128,
+      96
+    ],
+    "fight_clash": [
+      25,
+      5,
+      135,
+      96
+    ],
+    "nurse": [
+      19,
+      25,
+      113,
+      96
+    ],
+    "howl": [
+      21,
+      0,
+      124,
+      93
+    ]
+  },
+  "source": "scripts/gen_wolf_atlas.py（SDF 2x 像素骨骼渲染，成年 19 行动作图集 + 幼崽 17 行动作图集，含 howl / howl_practice）",
+  "footnote": "狼新模型：160×96 格、0.5× 显示（显示格 80×48）、锚点 80/94；成年含旧 18 行契约（idle..nurse）+ 新增 howl 行；幼崽独立造型（大头短腿蓝眼）+ 16 行 + howl_practice；成年独有动作在幼崽图集按 adultOnlyFallback 映射。",
+  "extraModes": [
+    "howl"
+  ],
+  "cubOnlyModes": []
+}

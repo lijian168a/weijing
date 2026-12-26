@@ -1,0 +1,652 @@
+{
+  "version": 2,
+  "species": "lynx_lynx",
+  "stage": "adult",
+  "previewOnly": true,
+  "sheet": "lynx_lynx-adult-preview.png",
+  "cellW": 160,
+  "cellH": 96,
+  "cols": 16,
+  "rows": 18,
+  "sourceCellW": 116,
+  "sourceCellH": 76,
+  "padX": 22,
+  "padY": 20,
+  "renderScale": 0.5,
+  "displayCellW": 80.0,
+  "displayCellH": 48.0,
+  "ax": 80,
+  "ay": 94,
+  "footY": 94,
+  "actionOrder": [
+    "idle",
+    "walk",
+    "run",
+    "eat",
+    "alert",
+    "stalk",
+    "pounce",
+    "guard",
+    "threat",
+    "submit",
+    "fight_lunge",
+    "fight_hurt",
+    "drink",
+    "rest",
+    "play",
+    "fear",
+    "fight_clash",
+    "doze"
+  ],
+  "modes": {
+    "idle": 16,
+    "walk": 16,
+    "run": 16,
+    "eat": 16,
+    "alert": 16,
+    "stalk": 16,
+    "pounce": 16,
+    "guard": 16,
+    "threat": 16,
+    "submit": 16,
+    "fight_lunge": 16,
+    "fight_hurt": 16,
+    "drink": 16,
+    "rest": 16,
+    "play": 16,
+    "fear": 16,
+    "fight_clash": 16,
+    "doze": 16
+  },
+  "rowOf": {
+    "idle": 0,
+    "walk": 1,
+    "run": 2,
+    "eat": 3,
+    "alert": 4,
+    "stalk": 5,
+    "pounce": 6,
+    "guard": 7,
+    "threat": 8,
+    "submit": 9,
+    "fight_lunge": 10,
+    "fight_hurt": 11,
+    "drink": 12,
+    "rest": 13,
+    "play": 14,
+    "fear": 15,
+    "fight_clash": 16,
+    "doze": 17
+  },
+  "missingModes": [
+    "nurse"
+  ],
+  "nursePolicy": "nurse 不在本次范围：不做固定 2 崽合成帧，不建行、不占空帧、不使用旧 nurse 图；幼崽阶段再做「母兽单独 nurse 动画 + 独立幼崽 sprite（1–4 只按窝仔数摆放）」。",
+  "versions": {
+    "idle": "v2",
+    "walk": "v4",
+    "run": "v1",
+    "eat": "v1",
+    "alert": "v2",
+    "stalk": "v5",
+    "pounce": "v1",
+    "guard": "v2",
+    "threat": "v3",
+    "submit": "v1",
+    "fight_lunge": "v1",
+    "fight_hurt": "v1",
+    "drink": "v1",
+    "rest": "v1",
+    "play": "v1",
+    "fear": "v1",
+    "fight_clash": "v1",
+    "doze": "v1"
+  },
+  "timing": {
+    "idle": {
+      "kind": "loop",
+      "fps": 5.0,
+      "cycleSecondsFor16": 3.2,
+      "frameRule": "floor(t * 5.0) % 16"
+    },
+    "walk": {
+      "tilesPerCycle": 2.0,
+      "speedTilesPerSec": 2.46,
+      "fpsAtFull": 19.7,
+      "cycleSecondsAtFull": 0.813,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 2.0 * 16) % 16"
+    },
+    "run": {
+      "tilesPerCycle": 3.0,
+      "speedTilesPerSec": 4.57,
+      "fpsAtFull": 24.4,
+      "cycleSecondsAtFull": 0.656,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 3.0 * 16) % 16"
+    },
+    "eat": {
+      "kind": "loop",
+      "fps": 9.5,
+      "cycleSecondsFor16": 1.684,
+      "frameRule": "floor(t * 9.5) % 16"
+    },
+    "alert": {
+      "kind": "loop",
+      "fps": 7.5,
+      "cycleSecondsFor16": 2.133,
+      "frameRule": "floor(t * 7.5) % 16"
+    },
+    "stalk": {
+      "tilesPerCycle": 2.0,
+      "speedTilesPerSec": 0.625,
+      "fpsAtFull": 5.0,
+      "cycleSecondsAtFull": 3.2,
+      "kind": "distance",
+      "frameRule": "floor(walkedTiles / 2.0 * 16) % 16"
+    },
+    "pounce": {
+      "kind": "oneShot",
+      "seconds": 0.55,
+      "frameRule": "floor(min(1, t / seconds) * 16) clamped 0..15; one pass then idle"
+    },
+    "guard": {
+      "kind": "loop",
+      "fps": 6.7,
+      "cycleSecondsFor16": 2.388,
+      "frameRule": "floor(t * 6.7) % 16"
+    },
+    "threat": {
+      "kind": "loop",
+      "fps": 8.0,
+      "cycleSecondsFor16": 2.0,
+      "frameRule": "floor(t * 8.0) % 16"
+    },
+    "submit": {
+      "kind": "loop",
+      "fps": 5.6,
+      "cycleSecondsFor16": 2.857,
+      "frameRule": "floor(t * 5.6) % 16"
+    },
+    "fight_lunge": {
+      "kind": "oneShot",
+      "seconds": 0.46,
+      "frameRule": "floor(min(1, t / seconds) * 16) clamped 0..15; one pass then idle"
+    },
+    "fight_hurt": {
+      "kind": "loop",
+      "fps": 9.0,
+      "cycleSecondsFor16": 1.778,
+      "frameRule": "floor(t * 9.0) % 16"
+    },
+    "drink": {
+      "kind": "loop",
+      "fps": 7.0,
+      "cycleSecondsFor16": 2.286,
+      "frameRule": "floor(t * 7.0) % 16"
+    },
+    "rest": {
+      "kind": "loop",
+      "fps": 3.2,
+      "cycleSecondsFor16": 5.0,
+      "frameRule": "floor(t * 3.2) % 16"
+    },
+    "play": {
+      "kind": "loop",
+      "fps": 8.0,
+      "cycleSecondsFor16": 2.0,
+      "frameRule": "floor(t * 8.0) % 16"
+    },
+    "fear": {
+      "kind": "loop",
+      "fps": 9.0,
+      "cycleSecondsFor16": 1.778,
+      "frameRule": "floor(t * 9.0) % 16"
+    },
+    "fight_clash": {
+      "kind": "loop",
+      "fps": 14.0,
+      "cycleSecondsFor16": 1.143,
+      "frameRule": "floor(t * 14.0) % 16"
+    },
+    "doze": {
+      "kind": "loop",
+      "fps": 3.125,
+      "cycleSecondsFor16": 5.12,
+      "frameRule": "floor(t * 3.125) % 16"
+    }
+  },
+  "distanceModes": [
+    "walk",
+    "run",
+    "stalk"
+  ],
+  "oneShotModes": [
+    "pounce",
+    "fight_lunge"
+  ],
+  "fixedFps": {
+    "idle": 5.0,
+    "eat": 9.5,
+    "alert": 7.5,
+    "guard": 6.7,
+    "threat": 8.0,
+    "submit": 5.6,
+    "fight_hurt": 9.0,
+    "drink": 7.0,
+    "rest": 3.2,
+    "play": 8.0,
+    "fear": 9.0,
+    "fight_clash": 14.0,
+    "doze": 3.125
+  },
+  "content": {
+    "idle": {
+      "x": 22,
+      "y": 20,
+      "w": 116,
+      "h": 76
+    },
+    "walk": {
+      "x": 22,
+      "y": 20,
+      "w": 116,
+      "h": 76
+    },
+    "run": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "eat": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "alert": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "stalk": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "pounce": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "guard": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "threat": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "submit": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_lunge": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_hurt": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "drink": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "rest": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "play": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fear": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "fight_clash": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    },
+    "doze": {
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 96
+    }
+  },
+  "source": "猞猁/各动作循环/十六帧_深色 当前版：idle v2（116×76）、walk v4（116×76）、run v1（160×96）+ 15 个动作 v1/v2/v3/v5（160×96，含 doze）；nurse 不接",
+  "sourceDirs": {
+    "idle": "待机循环",
+    "walk": "行走循环",
+    "run": "奔跑循环",
+    "eat": "进食循环",
+    "alert": "警觉循环",
+    "stalk": "潜行循环",
+    "pounce": "扑击循环",
+    "guard": "护卫循环",
+    "threat": "威胁循环",
+    "submit": "退让循环",
+    "fight_lunge": "战斗突进循环",
+    "fight_hurt": "受伤循环",
+    "drink": "喝水循环",
+    "rest": "小憩循环",
+    "play": "玩耍循环",
+    "fear": "恐惧循环",
+    "fight_clash": "缠斗循环",
+    "doze": "浅眠循环"
+  },
+  "idleVersion": "v2",
+  "walkVersion": "v4",
+  "runVersion": "v1",
+  "idleFps": 5,
+  "walkFrameRule": "floor(walkedTiles / 2.0 * 16) % 16",
+  "walkTilesPerCycle": 2.0,
+  "walkSpeedTilesPerSec": 2.46,
+  "walkFpsAtFull": 19.7,
+  "walkCycleSecondsAtFull": 0.813,
+  "runFrameRule": "floor(walkedTiles / 3.0 * 16) % 16",
+  "runTilesPerCycle": 3.0,
+  "runSpeedTilesPerSec": 4.57,
+  "runFpsAtFull": 24.4,
+  "runCycleSecondsAtFull": 0.656,
+  "stalkFrameRule": "floor(walkedTiles / 2.0 * 16) % 16",
+  "stalkTilesPerCycle": 2.0,
+  "stalkSpeedTilesPerSec": 0.625,
+  "stalkFpsAtFull": 5.0,
+  "stalkCycleSecondsAtFull": 3.2,
+  "pounceSeconds": 0.55,
+  "fightLungeSeconds": 0.46,
+  "entityBBoxUnion": [
+    18,
+    8,
+    142,
+    94
+  ],
+  "entityDisplayUnion": [
+    62.0,
+    43.0
+  ],
+  "entityBBoxByMode": {
+    "idle": [
+      29,
+      21,
+      126,
+      94
+    ],
+    "walk": [
+      22,
+      22,
+      137,
+      94
+    ],
+    "run": [
+      18,
+      23,
+      142,
+      94
+    ],
+    "eat": [
+      28,
+      25,
+      132,
+      94
+    ],
+    "alert": [
+      37,
+      8,
+      123,
+      94
+    ],
+    "stalk": [
+      28,
+      45,
+      132,
+      94
+    ],
+    "pounce": [
+      19,
+      11,
+      141,
+      94
+    ],
+    "guard": [
+      32,
+      13,
+      128,
+      94
+    ],
+    "threat": [
+      28,
+      33,
+      132,
+      94
+    ],
+    "submit": [
+      28,
+      29,
+      132,
+      94
+    ],
+    "fight_lunge": [
+      26,
+      19,
+      133,
+      94
+    ],
+    "fight_hurt": [
+      29,
+      19,
+      130,
+      94
+    ],
+    "drink": [
+      28,
+      29,
+      132,
+      94
+    ],
+    "rest": [
+      28,
+      38,
+      132,
+      94
+    ],
+    "play": [
+      22,
+      16,
+      137,
+      94
+    ],
+    "fear": [
+      28,
+      32,
+      132,
+      94
+    ],
+    "fight_clash": [
+      29,
+      36,
+      130,
+      94
+    ],
+    "doze": [
+      28,
+      41,
+      132,
+      94
+    ]
+  },
+  "entityDisplayByMode": {
+    "idle": [
+      48.5,
+      36.5
+    ],
+    "walk": [
+      57.5,
+      36.0
+    ],
+    "run": [
+      62.0,
+      35.5
+    ],
+    "eat": [
+      52.0,
+      34.5
+    ],
+    "alert": [
+      43.0,
+      43.0
+    ],
+    "stalk": [
+      52.0,
+      24.5
+    ],
+    "pounce": [
+      61.0,
+      41.5
+    ],
+    "guard": [
+      48.0,
+      40.5
+    ],
+    "threat": [
+      52.0,
+      30.5
+    ],
+    "submit": [
+      52.0,
+      32.5
+    ],
+    "fight_lunge": [
+      53.5,
+      37.5
+    ],
+    "fight_hurt": [
+      50.5,
+      37.5
+    ],
+    "drink": [
+      52.0,
+      32.5
+    ],
+    "rest": [
+      52.0,
+      28.0
+    ],
+    "play": [
+      57.5,
+      39.0
+    ],
+    "fear": [
+      52.0,
+      31.0
+    ],
+    "fight_clash": [
+      50.5,
+      29.0
+    ],
+    "doze": [
+      52.0,
+      26.5
+    ]
+  },
+  "alphaBottomsByMode": {
+    "idle": [
+      94
+    ],
+    "walk": [
+      94
+    ],
+    "run": [
+      90,
+      91,
+      94
+    ],
+    "eat": [
+      94
+    ],
+    "alert": [
+      94
+    ],
+    "stalk": [
+      94
+    ],
+    "pounce": [
+      88,
+      90,
+      92,
+      94
+    ],
+    "guard": [
+      94
+    ],
+    "threat": [
+      94
+    ],
+    "submit": [
+      94
+    ],
+    "fight_lunge": [
+      94
+    ],
+    "fight_hurt": [
+      94
+    ],
+    "drink": [
+      94
+    ],
+    "rest": [
+      94
+    ],
+    "play": [
+      94
+    ],
+    "fear": [
+      94
+    ],
+    "fight_clash": [
+      94
+    ],
+    "doze": [
+      94
+    ]
+  },
+  "contentNote": "idle/walk 只取 116×76 内容子区（补边偏移 22,20）→ 与旧 116×76 格同采样；其余动作（含 run）content 指向整格 160×96。",
+  "footnote": "成年 160×96 → 0.5× 显示格 80×48、锚点 80,94；idle/walk 内容 116×76 补边 x+22/y+20；其余动作 160×96 原格；run/pounce 腾空高度保留。walk/run/stalk 按距离；pounce/fight_lunge 一次性；其余固定 fps。nurse 不接、不留空帧。"
+}

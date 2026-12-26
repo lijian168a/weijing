@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>微境 next · 呼伦贝尔原野（真实地图数据）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232f5d46%27/%3E%3C/svg%3E" />
+<style>
+  html,body{margin:0;background:#f1e9d8;color:#2b2118;font-family:system-ui,'Microsoft YaHei',sans-serif}
+  main{max-width:1060px;margin:18px auto;padding:0 12px}
+  header{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+  header h1{font-size:20px;margin:0;letter-spacing:.06em}
+  header small{color:#736657;font-size:12px}
+  #mapStage{position:relative;width:100%;aspect-ratio:960/576;border-radius:14px;overflow:hidden;background:#2e3d30;box-shadow:0 8px 26px #3b2a1a22}
+  #mapStage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:grab}
+  .hud{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:#f8f1e3e6;border:1px solid #d8c9b1;border-radius:999px;padding:4px 10px;font-size:12px;color:#3a2a1e}
+  .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#173323cc;color:#f6ead4;border-radius:999px;padding:5px 12px;font-size:12px}
+  footer{margin:10px 0;color:#7a6a59;font-size:12px;line-height:1.7}
+  #err{color:#8c2a1b;padding:14px;font-family:monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>呼伦贝尔原野 · next 渲染</h1><small>320×200 tile · 真实旧地图数据（旧 EcoWorld 导出）· 新 Pixi 相机</small></header>
+  <div id="mapStage"><div class="hud"><span class="pill" id="mapTitle">呼伦贝尔 · 莫日格勒河</span><span class="pill" id="mapZoom">–</span><span class="pill" id="mapSize">320×200</span></div><div class="hint">滚轮缩放 · 拖动平移（真实 64,000 格地图；美术为 M1.2b 过渡渲染）</div></div>
+  <footer>M1.2b · 地图数据来自 <code>next/tools/export-world.cjs</code>；地形/物件由新 Pixi 运行时绘制（非旧 Canvas 循环）。地形绘制为过渡质量，后续替换正式 2× 美术。</footer>
+  <div id="err"></div>
+</main>
+<script type="module" src="/src/map-preview.ts"></script>
+</body>
+</html>
